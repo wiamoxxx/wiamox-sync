@@ -1,0 +1,77 @@
+diff --git a/rsync.1.md b/rsync.1.md
+index e447ed3..874b2ae 100644
+--- a/rsync.1.md
++++ b/rsync.1.md
+@@ -2,7 +2,17 @@
+ 
+ rsync - a fast, versatile, local/remote file-copying tool
+ 
+-## SYNOPSIS
++## WIAMOX EDITION
++
++This is **wiamox-rsync**, the rsync build that ships inside WiamOX Sync. It is
++packaged for WiamOX by Wiam Khader <Wiam@wiamox.com> (https://wiamox.com) from
++the official rsync source and is licensed under the GNU GPL version 3 or later,
++like rsync itself. rsync was written by Andrew Tridgell, Wayne Davison and
++others; their copyright and credits are unchanged. The only changes are the
++program name, the version suffix `-wiamox.N` and this help text. The patches
++are published with the WiamOX Sync source.
++
++# SYNOPSIS
+ 
+ ```
+ Local:
+diff --git a/rsync.h b/rsync.h
+index adf9bf1..2b58f0f 100644
+--- a/rsync.h
++++ b/rsync.h
+@@ -26,7 +26,7 @@
+ #define RSYNC_RSH_ENV "RSYNC_RSH"
+ #define RSYNC_RSH_IO_ENV "RSYNC_RSH_IO"
+ 
+-#define RSYNC_NAME "rsync"
++#define RSYNC_NAME "wiamox-rsync"
+ /* RSYNCD_SYSCONF is now set in config.h */
+ #define RSYNCD_USERCONF "rsyncd.conf"
+ 
+diff --git a/usage.c b/usage.c
+index de58683..6cee5ec 100644
+--- a/usage.c
++++ b/usage.c
+@@ -292,6 +292,8 @@ void print_rsync_version(enum logcode f)
+ 		json_line("protocol", verbuf);
+ 		json_line("copyright", copyright);
+ 		json_line("url", url);
++		json_line("packager", "Wiam Khader <Wiam@wiamox.com>");
++		json_line("distribution", "WiamOX");
+ 	} else {
+ #if SUBPROTOCOL_VERSION != 0
+ 		char *subprotocol = istring(".PR%d", SUBPROTOCOL_VERSION);
+@@ -302,6 +304,8 @@ void print_rsync_version(enum logcode f)
+ 			RSYNC_NAME, rsync_version(), PROTOCOL_VERSION, subprotocol);
+ 		rprintf(f, "Copyright %s\n", copyright);
+ 		rprintf(f, "Web site: %s\n", url);
++		rprintf(f, "Packaged for WiamOX by Wiam Khader <Wiam@wiamox.com>, https://wiamox.com\n");
++		rprintf(f, "Built from the official rsync 3.5.2 source plus the WiamOX branding patch (GPLv3, source ships with WiamOX Sync).\n");
+ 	}
+ 
+ 	print_info_flags(f);
+@@ -343,6 +347,10 @@ void usage(enum logcode F)
+ {
+   print_rsync_version(F);
+ 
++  rprintf(F, "\n");
++  rprintf(F, "WiamOX Sync includes this build of rsync, packaged by Wiam Khader.\n");
++  rprintf(F, "Most people never need to type these options: WiamOX Sync lets you click them.\n");
++
+   rprintf(F,"\n");
+   rprintf(F,"rsync is a file transfer program capable of efficient remote update\n");
+   rprintf(F,"via a fast differencing algorithm.\n");
+diff --git a/version.h b/version.h
+index cae750e..afbb119 100644
+--- a/version.h
++++ b/version.h
+@@ -1,2 +1,2 @@
+-#define RSYNC_VERSION "3.5.2"
++#define RSYNC_VERSION "3.5.2-wiamox.1"
+ #define MAINTAINER_TZ_OFFSET 11.0

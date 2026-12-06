@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "WiamOX Sync",
+  "version": "0.1.0",
+  "identifier": "com.wiamox.sync",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "WiamOX Sync",
+        "width": 1180,
+        "height": 780,
+        "minWidth": 900,
+        "minHeight": 600
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "appimage"
+    ],
+    "publisher": "Wiam Khader",
+    "copyright": "Wiam Khader <Wiam@wiamox.com>",
+    "license": "GPL-3.0-or-later",
+    "category": "Utility",
+    "shortDescription": "Beautiful rsync backups with rsync bundled",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/wiamox-rsync"
+    ],
+    "resources": {
+      "../rsync/COPYING": "licenses/rsync-COPYING",
+      "../rsync/README.md": "licenses/wiamox-rsync-README.md",
+      "../rsync/patches/0001-wiamox-branding.patch": "licenses/0001-wiamox-branding.patch",
+      "../scripts/build-rsync.sh": "licenses/build-rsync.sh"
+    }
+  }
+}

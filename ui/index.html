@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WiamOX Sync</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><img src="logo.svg" alt=""><div><b>WiamOX Sync</b><span>rsync, made beautiful</span></div></div>
+  <button id="new" class="btn primary wide">＋ New backup</button>
+  <div class="side-title">Your backups</div>
+  <nav id="profiles"></nav>
+  <div id="rsyncinfo" class="foot"></div>
+</aside>
+
+<main>
+  <header>
+    <input id="name" class="title" placeholder="Name this backup" spellcheck="false">
+    <div class="actions">
+      <button id="save" class="btn">Save</button>
+      <button id="preview" class="btn">Preview changes</button>
+      <button id="go" class="btn primary">Back up now</button>
+      <button id="cancel" class="btn danger" hidden>Stop</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="where" class="on">Where</button>
+    <button data-tab="options">Options</button>
+    <button data-tab="schedule">Schedule</button>
+    <button data-tab="run">Run <i id="runbadge" hidden></i></button>
+  </div>
+
+  <section id="tab-where" class="tab on">
+    <div class="presets">
+      <div class="side-title">Start from a preset</div>
+      <div class="chips" id="presets"></div>
+    </div>
+    <div class="flow">
+      <div class="card">
+        <h3>From <small>what to back up</small></h3>
+        <ul id="sources" class="paths"></ul>
+        <div class="row">
+          <button class="btn" id="addfolder">＋ Folder</button>
+          <button class="btn" id="addfile">＋ File</button>
+          <button class="btn ghost" id="addtext">＋ Remote / type a path</button>
+        </div>
+        <p class="hint">Tip: a path ending in <code>/</code> copies the folder’s <em>contents</em>; without it the folder itself is copied.</p>
+      </div>
+      <div class="arrow">➜</div>
+      <div class="card">
+        <h3>To <small>where the backup goes</small></h3>
+        <div class="row"><input id="dest" placeholder="/run/media/you/Backup  or  user@server:/backups" spellcheck="false"><button class="btn" id="pickdest">Browse…</button></div>
+        <details id="sshbox" class="ssh">
+          <summary>SSH connection <span id="sshstate"></span></summary>
+          <div class="grid2">
+            <label>Port<input id="ssh-port" type="number" placeholder="22"></label>
+            <label>Key file<span class="row"><input id="ssh-key" placeholder="~/.ssh/id_ed25519"><button class="btn" id="pickkey">…</button></span></label>
+            <label class="span2">Extra ssh options<input id="ssh-extra" placeholder="-o StrictHostKeyChecking=accept-new"></label>
+          </div>
+          <p class="hint">Used automatically when a path looks like <code>user@host:/path</code>. Passwords can’t be typed here, so use a key (BatchMode).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-options" class="tab">
+    <div class="searchbar"><input id="search" placeholder="Search all rsync options…" spellcheck="false"><span id="activecount"></span></div>
+    <div id="groups"></div>
+  </section>
+
+  <section id="tab-schedule" class="tab">
+    <div class="card narrow">
+      <h3>Run automatically</h3>
+      <div class="grid2">
+        <label>How often
+          <select id="sch-kind">
+            <option value="none">Never (manual only)</option>
+            <option value="hourly">Every hour</option>
+            <option value="daily">Every day</option>
+            <option value="weekly">Every week</option>
+            <option value="custom">Custom (systemd calendar)</option>
+          </select>
+        </label>
+        <label id="sch-time-l">At<input id="sch-time" type="time" value="02:00"></label>
+        <label id="sch-day-l">On
+          <select id="sch-day"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option selected>Sun</option></select>
+        </label>
+        <label id="sch-cal-l" class="span2">systemd OnCalendar<input id="sch-cal" placeholder="Mon..Fri *-*-* 18:30:00"></label>
+      </div>
+      <div class="row"><button class="btn primary" id="sch-apply">Apply schedule</button><span id="sch-msg" class="hint"></span></div>
+      <p class="hint">Linux uses a systemd user timer. Missed runs are made up at the next login.</p>
+    </div>
+  </section>
+
+  <section id="tab-run" class="tab">
+    <div class="runhead">
+      <div class="bar"><div id="bar"></div></div>
+      <div class="stats"><b id="pct">0%</b><span id="rate"></span><span id="eta"></span><span id="files"></span></div>
+    </div>
+    <div id="result" hidden></div>
+    <pre id="log" aria-live="polite"></pre>
+  </section>
+
+  <footer>
+    <span class="cmdlabel">Command</span>
+    <code id="cmd"></code>
+    <button class="btn ghost" id="copycmd">Copy</button>
+  </footer>
+</main>
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
